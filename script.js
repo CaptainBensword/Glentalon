@@ -5,64 +5,56 @@ const searchInput = document.querySelector("#game-search");
 const filters = document.querySelector("#category-filters");
 const count = document.querySelector("#results-count");
 const emptyState = document.querySelector("#empty-state");
-const featured = document.querySelector("#featured-game");
-const projectCount = document.querySelector("#project-count");
+const progressList = document.querySelector("#progress-list");
 
-const categories = ["All games", ...new Set(games.map(game => game.category))];
-let activeCategory = "All games";
+const filterOptions = [
+  { label: "All games", value: "all" },
+  { label: "Ready to play", value: "available" },
+  { label: "Adventure", value: "Adventure" },
+  { label: "Action", value: "Action" },
+  { label: "Mini-games", value: "Mini-games" },
+  { label: "Strategy", value: "Strategy" }
+];
+let activeFilter = "all";
 
-const artwork = {
-  jag: `<svg viewBox="0 0 360 280" role="img" aria-label="Orange sound waves and a microphone"><defs><linearGradient id="jagbg" x2="0" y2="1"><stop stop-color="#ffc66c"/><stop offset="1" stop-color="#e65c35"/></linearGradient></defs><rect width="360" height="280" fill="url(#jagbg)"/><circle cx="180" cy="135" r="104" fill="none" stroke="#fff0c2" stroke-width="2" opacity=".45"/><circle cx="180" cy="135" r="76" fill="none" stroke="#fff0c2" stroke-width="2" opacity=".5"/><path d="M28 143h25l13-33 17 75 20-112 22 145 22-95 17 44 20-58 20 42 20-22h27" fill="none" stroke="#632b35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="60" width="32" height="92" rx="16" fill="#32272c" stroke="#fff0c2" stroke-width="4"/><path d="M149 126v17a31 31 0 0 0 62 0v-17M180 174v26m-20 0h40" fill="none" stroke="#fff0c2" stroke-width="5" stroke-linecap="round"/><circle cx="285" cy="52" r="7" fill="#fff0c2"/><path d="m70 38 7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#fff0c2"/></svg>`,
-  "false-trails": `<svg viewBox="0 0 360 280" role="img" aria-label="A winding path through a red mountain pass"><defs><linearGradient id="ftsky" x2="0" y2="1"><stop stop-color="#f5b66b"/><stop offset="1" stop-color="#b63c42"/></linearGradient></defs><rect width="360" height="280" fill="url(#ftsky)"/><circle cx="255" cy="68" r="39" fill="#ffe6a8"/><path d="M0 190 82 83l45 60 66-91 95 112 39-43 33 69v90H0z" fill="#85343f"/><path d="m0 218 94-78 55 53 73-75 138 95v67H0z" fill="#442c37"/><path d="M178 280c-17-48 32-55 15-89-13-26-44-29-23-62 11-18 31-24 38-43" fill="none" stroke="#f4d49b" stroke-width="19" stroke-linecap="round"/><path d="M178 280c-17-48 32-55 15-89-13-26-44-29-23-62 11-18 31-24 38-43" fill="none" stroke="#fff0c9" stroke-width="2" stroke-dasharray="5 10"/><path d="m35 216 19-44 20 44m-10-20v20m218-4 18-42 19 42m-10-18v18" fill="none" stroke="#22272c" stroke-width="7" stroke-linecap="round"/></svg>`,
-  "rogue-kingdoms": `<svg viewBox="0 0 360 280" role="img" aria-label="A pirate ship sailing between island fortresses"><defs><linearGradient id="rksea" x2="0" y2="1"><stop stop-color="#8bc2bd"/><stop offset="1" stop-color="#286b79"/></linearGradient></defs><rect width="360" height="280" fill="url(#rksea)"/><circle cx="275" cy="55" r="32" fill="#f5d18d"/><path d="M0 205q40-18 80 0t80 0 80 0 80 0 80 0v75H0z" fill="#174d5b"/><path d="m28 210 46-58 43 58z" fill="#d4a76c"/><path d="m40 165 34-42 32 42z" fill="#3c6457"/><path d="M205 204h112l-20 30h-70z" fill="#332b31"/><path d="M252 70v132m0-122-52 83h52m4-68 48 68h-48" fill="none" stroke="#332b31" stroke-width="6"/><path d="M248 78q-44 8-43 76h43z" fill="#f5e7c7" stroke="#332b31" stroke-width="3"/><path d="M258 96q38 12 44 58h-44z" fill="#b6383b" stroke="#332b31" stroke-width="3"/><path d="M20 245q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#d2e8d7" stroke-width="3" opacity=".8"/></svg>`,
-  threadline: `<svg viewBox="0 0 360 280" role="img" aria-label="A hero swinging between a city skyline"><defs><linearGradient id="thsky" x2="0" y2="1"><stop stop-color="#f8c875"/><stop offset="1" stop-color="#ed8c54"/></linearGradient></defs><rect width="360" height="280" fill="url(#thsky)"/><circle cx="275" cy="57" r="35" fill="#fff0c5"/><path d="M0 175h42v-58h35v58h29V91h42v84h26v-44h44v44h31v-75h40v75h31v105H0z" fill="#34414b"/><path d="M0 206h360" stroke="#f4b96a" stroke-width="4"/><path d="M182 22q-35 58-6 100t-18 65" fill="none" stroke="#fff3d4" stroke-width="3" stroke-dasharray="5 5"/><circle cx="176" cy="119" r="10" fill="#b52b32"/><path d="m176 129-13 27m13-27 18 18m-31-18-13 15m44 3 9 17" stroke="#f6d6a1" stroke-width="8" stroke-linecap="round"/><path d="M177 118 198 67" stroke="#fff3d4" stroke-width="3"/></svg>`
+const art = {
+  threadline: `<svg viewBox="0 0 720 360" role="img" aria-label="Threadline city rooftops at sunset"><defs><linearGradient id="thread-sky" x2="0" y2="1"><stop stop-color="#102c40"/><stop offset=".65" stop-color="#226077"/><stop offset="1" stop-color="#ff9967"/></linearGradient><linearGradient id="thread-glow" x2="0" y2="1"><stop stop-color="#ffd28b"/><stop offset="1" stop-color="#ff7f68"/></linearGradient></defs><rect width="720" height="360" fill="url(#thread-sky)"/><circle cx="548" cy="95" r="58" fill="url(#thread-glow)" opacity=".9"/><path d="M0 270 78 228 125 247 192 185 260 237 317 170 372 218 446 154 512 226 581 185 720 251V360H0Z" fill="#152d3b"/><path d="M0 296h52v-105h77v105h39V214h68v82h45V175h81v121h46v-83h79v83h42V208h69v88h40v-52h82v116H0Z" fill="#091c2b"/><g fill="#f7b16f" opacity=".82"><path d="M71 214h11v16H71zm28 0h11v16H99zm112 16h11v17h-11zm25 0h11v17h-11zm75-34h12v16h-12zm24 0h12v16h-12zm108 15h12v17h-12zm24 0h12v17h-12zm100 12h12v17h-12zm25 0h12v17h-12z"/></g><path d="M400 0c-23 55-48 88-72 117s-34 43-28 74 38 40 48 60" fill="none" stroke="#b6f0ff" stroke-width="3" stroke-dasharray="7 7" opacity=".9"/><path d="M355 168c-14-16-14-34 1-44 15-11 33-2 33 16v14l18 18-10 11-20-16-5 27-18-4 1-22z" fill="#e8f4ef"/><path d="m353 170-23 20-16-5m59 8 20 18m-52-27-18 33" stroke="#e8f4ef" stroke-width="10" stroke-linecap="round"/><path d="M0 323q88-16 176 0t176 0 176 0 192 0" fill="none" stroke="#57cbe1" stroke-width="3" opacity=".6"/></svg>`,
+  "false-trails": `<svg viewBox="0 0 720 360" role="img" aria-label="A winding trail through a mountain forest"><defs><linearGradient id="trail-sky" x2="0" y2="1"><stop stop-color="#482532"/><stop offset=".62" stop-color="#b34c4b"/><stop offset="1" stop-color="#ed9b67"/></linearGradient></defs><rect width="720" height="360" fill="url(#trail-sky)"/><circle cx="530" cy="92" r="53" fill="#f5b66e"/><path d="m0 255 110-135 75 82 116-155 120 177 88-101 112 145v92H0Z" fill="#663442"/><path d="m0 288 130-101 94 45 107-109 125 140 101-83 163 96v84H0Z" fill="#302b36"/><path d="M360 360c-24-54 69-66 39-112-23-34-78-40-53-83 14-25 49-32 58-64" fill="none" stroke="#f6d6a2" stroke-width="30" stroke-linecap="round"/><path d="M360 360c-24-54 69-66 39-112-23-34-78-40-53-83 14-25 49-32 58-64" fill="none" stroke="#fff1cf" stroke-width="3" stroke-dasharray="8 14" stroke-linecap="round"/><g fill="#171f29"><path d="m40 275 24-75 24 75zm14-30h20v30H54zm72 47 27-87 27 87zm16-34h22v34h-22zm406 15 26-82 26 82zm15-35h22v35h-22zm73 55 22-68 22 68z"/></g><path d="M84 360 126 265m-42 95 68-55m360 55-20-95m20 95 61-70" stroke="#b9a07e" stroke-width="4" opacity=".5"/></svg>`,
+  "rogue-kingdoms": `<svg viewBox="0 0 720 360" role="img" aria-label="A map of islands and a sailing ship"><defs><linearGradient id="kingdom-sea" x2="0" y2="1"><stop stop-color="#9bc9c4"/><stop offset="1" stop-color="#367d85"/></linearGradient></defs><rect width="720" height="360" fill="url(#kingdom-sea)"/><path d="M0 55q60-24 120 0t120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#d4eee0" stroke-width="3" opacity=".5"/><path d="M0 295q75-32 150 0t150 0 150 0 150 0 120 0" fill="none" stroke="#d4eee0" stroke-width="3" opacity=".55"/><path d="m58 290 43-80 59-20 65 40 11 70zM456 104l47-53 75 23 23 72-46 59-83-18z" fill="#d8bc82" stroke="#34535b" stroke-width="5"/><path d="m92 210 42-35 26 28-24 23zM498 84l39-21 35 30-37 36z" fill="#496e52"/><g transform="translate(255 70)"><path d="M105 25v177" stroke="#302d33" stroke-width="8"/><path d="M99 34Q18 40 28 160h71z" fill="#f3e8cc" stroke="#302d33" stroke-width="5"/><path d="M111 58q77 25 84 103h-84z" fill="#bb343b" stroke="#302d33" stroke-width="5"/><path d="M28 205h184l-33 45H63z" fill="#302d33"/><path d="M23 257q93 24 198 0" fill="none" stroke="#f5e4c7" stroke-width="5" stroke-linecap="round"/></g><path d="M112 92q56 24 112 0t112 0 112 0 112 0" fill="none" stroke="#d7eee4" stroke-width="2" stroke-dasharray="5 10" opacity=".8"/><path d="M588 211 600 174l12 37 37 12-37 12-12 37-12-37-37-12z" fill="#f2d38b" stroke="#34535b" stroke-width="3"/></svg>`
 };
 
-function makeLink(label, href, className) {
+const gameArt = (game) => {
+  if (game.art === "jag") {
+    return `<div class="cover-cover jag-cover"><img src="https://raw.githubusercontent.com/CaptainBensword/JaG/main/assets/jag-logo.svg" alt="JaG logo" loading="lazy"><span class="cover-label">JOY AND GIBBERING</span></div>`;
+  }
+  if (game.art === "rogue-kingdoms") {
+    return `<div class="cover-cover rogue-cover">${art[game.art]}<img src="https://raw.githubusercontent.com/CaptainBensword/roguekingdoms/main/assets/rogue-kingdoms-emblem.svg" alt="Rogue Kingdoms crowned emblem" loading="lazy"><span class="cover-label">THE SHATTERED ISLES</span></div>`;
+  }
+  return `<div class="cover-cover" style="--cover-bg:${game.coverColor}">${art[game.art]}<span class="cover-label">${game.title}</span></div>`;
+};
+
+function safeExternalLink(label, href, className) {
   const link = document.createElement("a");
   link.className = className;
   link.textContent = label;
   link.href = href;
   if (/^https?:/.test(href)) {
     link.target = "_blank";
-    link.rel = "noreferrer";
+    link.rel = "noopener noreferrer";
   }
   return link;
 }
 
-function renderFeatured() {
-  const game = games.find(item => item.status === "ready" && item.playUrl);
-  if (!game) {
-    featured.hidden = true;
-    return;
-  }
-  const art = document.createElement("div");
-  art.className = "featured-art";
-  art.innerHTML = artwork[game.artwork] || "";
-  const copy = document.createElement("div");
-  copy.className = "featured-copy";
-  const meta = document.createElement("span");
-  meta.className = "featured-meta";
-  meta.textContent = "READY TO PLAY · " + game.category;
-  const title = document.createElement("h3");
-  title.textContent = game.title;
-  const description = document.createElement("p");
-  description.textContent = game.description;
-  const link = makeLink("Open " + game.title, game.playUrl, "featured-play");
-  copy.append(meta, title, description, link);
-  featured.replaceChildren(art, copy);
-}
-
 function renderFilters() {
   filters.replaceChildren();
-  categories.forEach(category => {
+  filterOptions.forEach(option => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "filter-button" + (category === activeCategory ? " active" : "");
-    button.textContent = category;
-    button.setAttribute("aria-pressed", String(category === activeCategory));
+    button.className = "filter-button" + (activeFilter === option.value ? " active" : "");
+    button.textContent = option.label;
+    button.setAttribute("aria-pressed", String(activeFilter === option.value));
     button.addEventListener("click", () => {
-      activeCategory = category;
+      activeFilter = option.value;
       renderFilters();
       renderGames();
     });
@@ -70,26 +62,26 @@ function renderFilters() {
   });
 }
 
-function createGameCard(game, index) {
+function createCard(game, index) {
   const card = document.createElement("article");
   card.className = "game-card";
-  card.style.setProperty("--delay", (index % 4) * 75 + "ms");
+  card.style.setProperty("--delay", (index % 4) * 70 + "ms");
 
-  const art = document.createElement("div");
-  art.className = "game-art";
-  art.style.setProperty("--art-bg", game.accent);
-  art.innerHTML = artwork[game.artwork] || "";
+  const cover = document.createElement("div");
+  cover.className = "game-cover";
+  cover.style.setProperty("--cover-bg", game.coverColor);
+  cover.innerHTML = gameArt(game);
 
   const body = document.createElement("div");
   body.className = "game-card-body";
+
   const meta = document.createElement("div");
   meta.className = "card-meta";
   const category = document.createElement("span");
-  category.className = "card-category";
   category.textContent = game.category;
   const status = document.createElement("span");
-  status.className = "status " + (game.status === "ready" ? "status-ready" : "status-wip");
-  status.textContent = game.status === "ready" ? "Ready to play" : "In development";
+  status.className = "game-status " + game.status;
+  status.textContent = game.statusLabel;
   meta.append(category, status);
 
   const title = document.createElement("h3");
@@ -97,52 +89,76 @@ function createGameCard(game, index) {
   const description = document.createElement("p");
   description.className = "game-description";
   description.textContent = game.description;
+
+  const bottom = document.createElement("div");
+  bottom.className = "card-bottom";
   const tags = document.createElement("div");
-  tags.className = "game-details";
-  (game.tags || []).slice(0, 3).forEach(tag => {
+  tags.className = "game-tags";
+  game.tags.slice(0,3).forEach(tag => {
     const chip = document.createElement("span");
     chip.className = "game-tag";
     chip.textContent = tag;
     tags.append(chip);
   });
+  bottom.append(tags);
 
-  const actions = document.createElement("div");
-  actions.className = "card-actions";
   if (game.playUrl) {
-    actions.append(makeLink("Play game", game.playUrl, "play-button"));
+    bottom.append(safeExternalLink(game.actionLabel, game.playUrl, "card-link"));
   } else {
-    const pending = document.createElement("span");
-    pending.className = "play-button disabled";
-    pending.textContent = "Not released yet";
-    actions.append(pending);
+    const link = safeExternalLink(game.actionLabel, game.repoUrl, "progress-link");
+    bottom.append(link);
   }
-  if (game.repoUrl) actions.append(makeLink("Project page", game.repoUrl, "details-link"));
-  body.append(meta, title, description, tags, actions);
-  card.append(art, body);
+  body.append(meta,title,description,bottom);
+  card.append(cover,body);
   return card;
 }
 
 function renderGames() {
   const query = searchInput.value.trim().toLowerCase();
-  const visibleGames = games.filter(game => {
-    const matchesCategory = activeCategory === "All games" || game.category === activeCategory;
-    const searchable = [game.title, game.description, game.category, ...(game.tags || [])].join(" ").toLowerCase();
-    return matchesCategory && searchable.includes(query);
+  const shown = games.filter(game => {
+    const matchText = [game.title,game.category,game.description,...game.tags].join(" ").toLowerCase().includes(query);
+    const matchFilter = activeFilter === "all"
+      || (activeFilter === "available" && game.status === "available")
+      || game.category === activeFilter;
+    return matchText && matchFilter;
   });
-  grid.replaceChildren(...visibleGames.map(createGameCard));
-  count.textContent = visibleGames.length + (visibleGames.length === 1 ? " game" : " games");
-  emptyState.classList.toggle("hidden", visibleGames.length > 0);
+  grid.replaceChildren(...shown.map(createCard));
+  count.textContent = shown.length + (shown.length === 1 ? " project" : " projects");
+  emptyState.classList.toggle("hidden", shown.length > 0);
 }
 
-searchInput.addEventListener("input", renderGames);
-document.addEventListener("keydown", event => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+function renderProgress() {
+  const building = games.filter(game => game.status === "building");
+  progressList.replaceChildren(...building.map((game,index) => {
+    const row = document.createElement("article");
+    row.className = "progress-item";
+    const number = document.createElement("span");
+    number.className = "progress-number";
+    number.textContent = String(index+1).padStart(2,"0");
+    const info = document.createElement("div");
+    info.className = "progress-info";
+    const title = document.createElement("strong");
+    title.textContent = game.title;
+    const description = document.createElement("span");
+    description.textContent = game.description;
+    info.append(title,description);
+    const state = document.createElement("span");
+    state.className = "progress-state";
+    state.textContent = game.statusLabel;
+    row.append(number,info,state);
+    return row;
+  }));
+}
+
+searchInput.addEventListener("input",renderGames);
+document.addEventListener("keydown",event => {
+  const tag = document.activeElement?.tagName;
+  if (event.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
     event.preventDefault();
     searchInput.focus();
   }
   if (event.key === "Escape" && document.activeElement === searchInput) searchInput.blur();
 });
-projectCount.textContent = String(games.length).padStart(2, "0");
-renderFeatured();
 renderFilters();
 renderGames();
+renderProgress();
