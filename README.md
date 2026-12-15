@@ -1,44 +1,33 @@
 # Glen
 
-Glen is Talon's game library: a place to find projects, learn what each one is about, and launch the games that are ready.
+Glen is Talon's game library. It brings together playable browser games, tabletop projects, and games still in development.
 
-## What's in the library
+## Current catalogue
 
-The catalogue lives in `games.js`. It currently includes JaG, False Trails, Rogue Kingdoms, and Threadline. Only projects with a confirmed playable URL receive an active Play link.
+- **Threadline** — 3D city-swinging browser game. Play at https://captainbensword.github.io/MolesGoHome/
+- **JaG** — browser mini-game hub with Re-Gibber and Time Warp Scan. Play at https://captainbensword.github.io/JaG/
+- **Rogue Kingdoms** — pirate-fantasy tabletop strategy game with its rules and learning site at https://captainbensword.github.io/roguekingdoms/
+- **False Trails** — first-person fantasy RPG in development.
 
-## Add or update a game
+## Updating the catalogue
 
-Add an object to the `games` array in `games.js`:
+The catalogue is in `games.js`. Every entry has a category, description, tags, status, artwork key, and relevant links. Only entries with a verified public destination should receive a playable URL. For a project that is still being built, leave `playUrl` empty and add its repository URL.
 
-```js
-{
-  id: "my-game",
-  title: "My Game",
-  category: "Adventure",
-  description: "A clear description of what the player does and why it is fun.",
-  tags: ["exploration", "story"],
-  status: "building",
-  playUrl: "",
-  repoUrl: "https://github.com/CaptainBensword/my-game",
-  accent: "#b52b32",
-  artwork: "my-game"
-}
-```
+Artwork is drawn or sourced per project in `script.js`. Use a project's actual emblem or a deliberate illustration that reflects its real gameplay. Do not use a generic letter tile or a made-up screenshot.
 
-Use a unique ID. Set `status: "ready"` and provide a real `playUrl` only after the game is published. Otherwise use `status: "building"` and leave `playUrl` empty. Artwork is defined in the `artwork` map in `script.js`; add a hand-made SVG illustration there for each new catalogue entry.
+## Design and behaviour
 
-## Design notes
-
-- Warm paper, ink, crimson, and amber palette.
-- Original vector scenes for each game rather than generic placeholder cards.
-- Responsive layout, search, category filters, and a featured playable game.
-- Motion is restrained and respects reduced-motion preferences.
+- Glen's identity uses charcoal, warm paper, crimson, and amber.
+- Game-specific artwork uses the project's own visual identity.
+- Search and category filters are generated from the catalogue.
+- Projects in development are listed separately from playable games.
+- The layout adapts to smaller screens and respects reduced-motion preferences.
 - No account, tracking, or backend is required.
 
 ## Local development
 
-This is a static site using native JavaScript modules. Serve the folder with any local static web server. No package installation or build step is needed.
+This is a static site using native JavaScript modules. Serve the folder with any local static web server. No package installation or build step is required.
 
 ## Publishing
 
-GitHub Pages deploys the root of the `main` branch through the workflow in `.github/workflows/pages.yml`.
+GitHub Pages deploys the root of the `main` branch through `.github/workflows/pages.yml`.
