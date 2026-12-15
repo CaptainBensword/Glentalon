@@ -1,51 +1,59 @@
-// Glen's real project catalogue. Only published games receive a working Play link.
+// Only verified projects and real destinations belong in Glen's catalogue.
 export const games = [
   {
-    id: "ja-g",
-    title: "JaG",
-    category: "Party & Creative",
-    description: "A playful little arcade of camera and microphone games. Reverse a phrase in Re-Gibber, or make a classic time-warp scan with your camera.",
-    tags: ["party", "camera", "microphone", "quick play"],
-    status: "ready",
-    playUrl: "https://captainbensword.github.io/JaG/",
-    repoUrl: "https://github.com/CaptainBensword/JaG",
-    accent: "#ef9b3f",
-    artwork: "jag"
+    id: "threadline",
+    title: "Threadline",
+    category: "Action",
+    description: "A browser-based 3D city-swinging game. Build momentum between rooftops, zip toward anchors, and collect the five relays scattered across the city.",
+    tags: ["3D", "movement", "city"],
+    status: "available",
+    statusLabel: "Play now",
+    actionLabel: "Play Threadline",
+    playUrl: "https://captainbensword.github.io/MolesGoHome/",
+    repoUrl: "https://github.com/CaptainBensword/MolesGoHome",
+    art: "threadline",
+    coverColor: "#0b1a28"
   },
   {
-    id: "false-trails",
-    title: "False Trails",
-    category: "Adventure",
-    description: "A first-person fantasy RPG about setting out from a quiet village, finding trouble beyond the roads, and earning your place in a much bigger world.",
-    tags: ["fantasy", "rpg", "first person", "exploration"],
-    status: "building",
-    playUrl: "",
-    repoUrl: "https://github.com/CaptainBensword/False-Trail",
-    accent: "#b52b32",
-    artwork: "false-trails"
+    id: "jag",
+    title: "JaG",
+    category: "Mini-games",
+    description: "A small arcade of playful browser experiments. Try Re-Gibber, where you speak a phrase backwards, or make a classic time-warp camera scan.",
+    tags: ["party", "camera", "microphone"],
+    status: "available",
+    statusLabel: "Play now",
+    actionLabel: "Open JaG",
+    playUrl: "https://captainbensword.github.io/JaG/",
+    repoUrl: "https://github.com/CaptainBensword/JaG",
+    art: "jag",
+    coverColor: "#f28b21"
   },
   {
     id: "rogue-kingdoms",
     title: "Rogue Kingdoms",
     category: "Strategy",
     description: "A pirate-fantasy territory-control board game. Lead a kingdom across the Shattered Isles, capture outposts, command armies, and compete for the highest score.",
-    tags: ["board game", "pirates", "strategy", "territory"],
-    status: "building",
-    playUrl: "",
+    tags: ["tabletop", "strategy", "pirates"],
+    status: "tabletop",
+    statusLabel: "Tabletop game",
+    actionLabel: "Explore the rules",
+    playUrl: "https://captainbensword.github.io/roguekingdoms/",
     repoUrl: "https://github.com/CaptainBensword/roguekingdoms",
-    accent: "#287e91",
-    artwork: "rogue-kingdoms"
+    art: "rogue-kingdoms",
+    coverColor: "#e1d3b4"
   },
   {
-    id: "threadline",
-    title: "Threadline",
-    category: "Action",
-    description: "A browser-based 3D city-swinging adventure. Build momentum between rooftops, find glowing relays, and learn to move through the city.",
-    tags: ["3d", "superhero", "movement", "city"],
+    id: "false-trails",
+    title: "False Trails",
+    category: "Adventure",
+    description: "A first-person fantasy RPG in development. Begin in a market village, explore beyond its roads, and build toward becoming a DungeonLord.",
+    tags: ["fantasy", "RPG", "exploration"],
     status: "building",
+    statusLabel: "In development",
+    actionLabel: "View project",
     playUrl: "",
-    repoUrl: "https://github.com/CaptainBensword/MolesGoHome",
-    accent: "#e4a13f",
-    artwork: "threadline"
+    repoUrl: "https://github.com/CaptainBensword/False-Trail",
+    art: "false-trails",
+    coverColor: "#211c25"
   }
 ];
