@@ -1,41 +1,44 @@
 # Glen
 
-Glen is Talon's game launcher: one place to browse and open games made by Talon.
+Glen is Talon's game library: a place to find projects, learn what each one is about, and launch the games that are ready.
 
-## Project structure
+## What's in the library
 
-- `index.html` — launcher page and layout
-- `style.css` — responsive visual design
-- `script.js` — search, category filters, and game-card rendering
-- `games.js` — the game catalog; add new games here
+The catalogue lives in `games.js`. It currently includes JaG, False Trails, Rogue Kingdoms, and Threadline. Only projects with a confirmed playable URL receive an active Play link.
 
-## Add a game
+## Add or update a game
 
-Open `games.js` and add an object to the `games` array:
+Add an object to the `games` array in `games.js`:
 
 ```js
 {
   id: "my-game",
   title: "My Game",
   category: "Adventure",
-  description: "A short description of the game.",
-  tags: ["fantasy", "action"],
-  symbol: "M",
-  artLabel: "YOUR GAME",
-  accent: "#b94a52",
-  playUrl: "https://example.com/my-game/",
-  repoUrl: "https://github.com/CaptainBensword/my-game"
+  description: "A clear description of what the player does and why it is fun.",
+  tags: ["exploration", "story"],
+  status: "building",
+  playUrl: "",
+  repoUrl: "https://github.com/CaptainBensword/my-game",
+  accent: "#b52b32",
+  artwork: "my-game"
 }
 ```
 
-Use a unique `id`. Set `playUrl` to the published game URL to enable its Play button. If the game is not ready, leave `playUrl` as an empty string; the card will show **In development** and link to its repository when `repoUrl` is supplied.
+Use a unique ID. Set `status: "ready"` and provide a real `playUrl` only after the game is published. Otherwise use `status: "building"` and leave `playUrl` empty. Artwork is defined in the `artwork` map in `script.js`; add a hand-made SVG illustration there for each new catalogue entry.
 
-Categories are generated from the catalog, and search checks titles, descriptions, categories, and tags. No launcher code changes are needed when adding a normal game.
+## Design notes
+
+- Warm paper, ink, crimson, and amber palette.
+- Original vector scenes for each game rather than generic placeholder cards.
+- Responsive layout, search, category filters, and a featured playable game.
+- Motion is restrained and respects reduced-motion preferences.
+- No account, tracking, or backend is required.
 
 ## Local development
 
-This is a static site using native JavaScript modules. You can serve the project with any local static web server. No build step or package installation is required.
+This is a static site using native JavaScript modules. Serve the folder with any local static web server. No package installation or build step is needed.
 
 ## Publishing
 
-The repository can be published with GitHub Pages from the root of the `main` branch. If a custom domain or project subpath is used later, keep game URLs in `games.js` pointed at their actual published locations.
+GitHub Pages deploys the root of the `main` branch through the workflow in `.github/workflows/pages.yml`.
