@@ -101,12 +101,16 @@ function createCard(game, index) {
   });
   bottom.append(tags);
 
+  const links = document.createElement("div");
+  links.className = "card-links";
   if (game.playUrl) {
-    bottom.append(safeExternalLink(game.actionLabel, game.playUrl, "card-link"));
-  } else {
-    const link = safeExternalLink(game.actionLabel, game.repoUrl, "progress-link");
-    bottom.append(link);
+    links.append(safeExternalLink(game.actionLabel, game.playUrl, "card-link"));
   }
+  if (game.repoUrl) {
+    const label = game.playUrl ? "Project page" : game.actionLabel;
+    links.append(safeExternalLink(label, game.repoUrl, "repo-link"));
+  }
+  bottom.append(links);
   body.append(meta,title,description,bottom);
   card.append(cover,body);
   return card;
