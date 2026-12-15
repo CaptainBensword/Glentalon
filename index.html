@@ -3,76 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="Glen — a home for games made by Talon.">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="description" content="Glen is the home of games made by Talon. Find a new world, choose a game, and play.">
   <title>Glen — Talon Game Library</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23b52b32' d='M32 3 57 17v30L32 61 7 47V17z'/%3E%3Cpath fill='%23fff4df' d='M42 20a16 16 0 1 0 2 20h-9v-7h17v4A22 22 0 1 1 42 15z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="script.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Glen home"><span class="brand-mark">G</span><span>GLEN</span></a>
+    <a class="brand" href="#" aria-label="Glen home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 44 13v22L24 46 4 35V13Z" fill="currentColor"/><path d="M31.8 15.8a13 13 0 1 0 2.1 15.5h-9v-5.5h15v3.4a18.5 18.5 0 1 1-8.1-18.4Z" fill="#fff5e5"/></svg>
+      <span>glen<span class="brand-period">.</span></span>
+    </a>
     <nav aria-label="Main navigation">
-      <a class="nav-link active" href="#library">Library</a>
-      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link active" href="#library">Games</a>
+      <a class="nav-link" href="#about">About Glen</a>
     </nav>
-    <span class="top-note">A TALON PROJECT</span>
+    <a class="top-cta" href="#library">Find a game <span aria-hidden="true">↗</span></a>
   </header>
 
   <main>
-    <section class="welcome" aria-labelledby="welcome-title">
-      <div class="welcome-copy">
-        <p class="eyebrow">THE TALON GAME LIBRARY</p>
-        <h1 id="welcome-title">Your next<br><span>adventure</span> starts here</h1>
-        <p class="welcome-description">A place to find and launch games built by Talon. Pick something, jump in, and see what's being made.</p>
-        <a class="browse-link" href="#library">Browse the library <span aria-hidden="true">↓</span></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE TALON GAME LIBRARY</p>
+        <h1 id="hero-title">A good game<br>changes <em>the afternoon</em></h1>
+        <p class="hero-description">Glen is where Talon's games live. Jump into something you can play now, look through a world still being built, or find a new project to follow.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#library">Browse games <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#about">What is Glen?</a>
+        </div>
+        <div class="hero-footnote"><span class="live-dot"></span> Independent games, made at Talon</div>
       </div>
-      <div class="welcome-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-g">G</div>
-        <div class="art-caption">PLAY<br>WHAT'S NEXT</div>
+
+      <div class="hero-scene" aria-label="Glen game launcher emblem">
+        <div class="scene-sun"></div>
+        <div class="scene-moon"></div>
+        <div class="scene-mountain mountain-back"></div>
+        <div class="scene-mountain mountain-front"></div>
+        <div class="scene-castle">
+          <span class="tower tower-left"></span><span class="tower tower-center"></span><span class="tower tower-right"></span>
+          <span class="castle-base"></span>
+        </div>
+        <div class="scene-book"><span></span><span></span></div>
+        <div class="scene-pad"><i></i><b></b><b></b><b></b><b></b></div>
+        <div class="scene-title">Glen<span>GAME LIBRARY</span></div>
+        <div class="scene-ribbon"></div>
+        <span class="scene-star star-one">✦</span><span class="scene-star star-two">✧</span>
+        <span class="scene-caption">WORLDS TO GET LOST IN</span>
       </div>
+      <div class="hero-bottom-rule"><span>01 / THE LIBRARY</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="featured-section" aria-labelledby="featured-title">
+      <div class="featured-intro">
+        <p class="eyebrow">READY WHEN YOU ARE</p>
+        <h2 id="featured-title">Start with something fun</h2>
+        <p>Not every project is ready to launch yet. This one is.</p>
+      </div>
+      <div class="featured-card" id="featured-game"></div>
     </section>
 
     <section class="library-section" id="library" aria-labelledby="library-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">PICK YOUR NEXT GAME</p>
-          <h2 id="library-title">Game library</h2>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2 id="library-title">Find your next game</h2>
+          <p class="section-description">Different kinds of games, different kinds of adventures. Search by name, browse a genre, and see what's ready to play.</p>
         </div>
         <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
           <span class="sr-only">Search games</span>
-          <span aria-hidden="true" class="search-icon">⌕</span>
-          <input id="game-search" type="search" placeholder="Search games" autocomplete="off">
+          <input id="game-search" type="search" placeholder="Search the library" autocomplete="off">
+          <kbd>/</kbd>
         </label>
       </div>
-
-      <div class="filter-row" id="category-filters" aria-label="Filter games by category">
-        <button class="filter-button active" type="button" data-category="All" aria-pressed="true">All games</button>
-      </div>
-
-      <div class="results-line"><span id="results-count">Loading games…</span><span>MORE ADVENTURES WILL APPEAR HERE</span></div>
+      <div class="filter-row" id="category-filters" aria-label="Filter games by category"></div>
+      <div class="results-line"><span id="results-count">Loading library…</span><span>MADE BY TALON · BUILT TO BE PLAYED</span></div>
       <div class="game-grid" id="game-grid" aria-live="polite"></div>
-      <p class="empty-state hidden" id="empty-state">No games match that search. Try another title or category.</p>
+      <p class="empty-state hidden" id="empty-state">Nothing in the library matches that search. Try a different title or genre.</p>
     </section>
 
     <section class="about-section" id="about">
-      <div>
-        <p class="eyebrow">MADE BY TALON</p>
-        <h2>One home<br>for many worlds</h2>
+      <div class="about-heading">
+        <p class="eyebrow">A LITTLE ABOUT THIS PLACE</p>
+        <h2>Small team.<br><em>Big worlds.</em></h2>
       </div>
-      <p>Glen brings Talon's games together in one library. Each game has its own world, its own style, and its own way to play. This library will grow as new projects are ready.</p>
+      <div class="about-copy">
+        <p class="about-lead">Glen is the front door to the games coming out of Talon.</p>
+        <p>Some are quick experiments. Some grow into whole worlds with characters, rules, stories, and places worth exploring. They don't all look alike, and they shouldn't. Glen gives each one a place to be found without making them feel like the same game.</p>
+        <div class="about-stats">
+          <div><strong id="project-count">04</strong><span>PROJECTS IN THE LIBRARY</span></div>
+          <div><strong>01</strong><span>PLACE TO FIND THEM</span></div>
+          <div><strong>∞</strong><span>IDEAS STILL TO COME</span></div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <a class="footer-brand" href="#">GLEN</a>
-    <span>Part of Talon</span>
-    <a href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">Talon on GitHub ↗</a>
+    <a class="footer-brand" href="#"><span class="footer-mark">G</span> glen.</a>
+    <span class="footer-note">A Talon project — made for curious players.</span>
+    <a class="footer-github" href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">Talon on GitHub ↗</a>
   </footer>
 </body>
 </html>
