@@ -10,10 +10,9 @@ const progressList = document.querySelector("#progress-list");
 const filterOptions = [
   { label: "All games", value: "all" },
   { label: "Ready to play", value: "available" },
-  { label: "Adventure", value: "Adventure" },
-  { label: "Action", value: "Action" },
-  { label: "Mini-games", value: "Mini-games" },
-  { label: "Strategy", value: "Strategy" }
+  { label: "In development", value: "building" },
+  { label: "Tabletop", value: "tabletop" },
+  ...[...new Set(games.map(game => game.category))].map(category => ({ label: category, value: category }))
 ];
 let activeFilter = "all";
 
@@ -119,6 +118,8 @@ function renderGames() {
     const matchText = [game.title,game.category,game.description,...game.tags].join(" ").toLowerCase().includes(query);
     const matchFilter = activeFilter === "all"
       || (activeFilter === "available" && game.status === "available")
+      || (activeFilter === "building" && game.status === "building")
+      || (activeFilter === "tabletop" && game.status === "tabletop")
       || game.category === activeFilter;
     return matchText && matchFilter;
   });
