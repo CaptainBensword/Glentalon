@@ -2,102 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#15161a">
-  <meta name="description" content="Glen brings Talon's games together. Find a game, explore a new world, and play.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100f15">
+  <meta name="description" content="Glen — the home of games made by Talon.">
   <title>Glen — Games by Talon</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b62e35'/%3E%3Cpath d='M43 19A19 19 0 1 0 46 41H32V32H54V37A26 26 0 1 1 43 13Z' fill='%23fff1d7'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100f15'/%3E%3Cpath d='M9 37 32 50 55 37 32 57Z' fill='%23c6323d'/%3E%3Cpath d='M32 8 39 25 57 27 43 39 47 57 32 47 17 57 21 39 7 27 25 25Z' fill='%23e6b66d'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="script.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Glen home">
-      <span class="brand-mark">G</span>
-      <span class="brand-name">GLEN<span>.</span></span>
+<body data-view="home">
+<div class="site-shell">
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Glen home">
+      <span class="brand-symbol"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 39 23 59 25 44 38 48 59 32 48 16 59 20 38 5 25 25 23Z"/><path d="M8 42 32 55 56 42 32 62Z" class="book-mark"/></svg></span>
+      <span>Glen<span class="brand-period">.</span></span>
     </a>
-    <nav aria-label="Main navigation">
-      <a class="nav-link active" href="#library">Games</a>
-      <a class="nav-link" href="#in-progress">In progress</a>
-      <a class="nav-link" href="#about">About</a>
+    <div class="sidebar-rule"></div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="side-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+      <a class="side-link" href="#library"><span class="nav-icon">▤</span>Game library</a>
+      <a class="side-link" href="#in-progress"><span class="nav-icon">✦</span>In the works</a>
+      <a class="side-link" href="#about"><span class="nav-icon">ⓘ</span>About Glen</a>
     </nav>
-    <a class="top-cta" href="#library">Browse library <span aria-hidden="true">↘</span></a>
-  </header>
+    <div class="sidebar-bottom">
+      <div class="sidebar-rule"></div>
+      <a class="talon-link" href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">
+        <span class="talon-mark">T</span><span><b>Talon</b><small>Independent creations</small></span><span class="external">↗</span>
+      </a>
+      <p>A home for games, experiments, and worlds in progress.</p>
+    </div>
+  </aside>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
+  <main class="main-content" id="home">
+    <header class="hero">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-top"><span>THE TALON GAME LIBRARY</span><span>PLAY&nbsp; · &nbsp;EXPLORE&nbsp; · &nbsp;DISCOVER</span></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> A TALON GAME LIBRARY</p>
-        <h1 id="hero-title">Games by Talon<br>all in <em>one place.</em></h1>
-        <p class="hero-description">Jump into a game, try something different, or follow a world that's still being built. Glen brings the projects together so you can get to the good part.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#library">Explore the games <span aria-hidden="true">↘</span></a>
-          <a class="secondary-link" href="#in-progress">What's being made?</a>
-        </div>
-        <div class="hero-note"><span class="note-line"></span> Original projects from Talon</div>
+        <p class="eyebrow"><i></i> YOUR NEXT ADVENTURE STARTS HERE</p>
+        <h1>Find a game<br>worth <em>getting lost in.</em></h1>
+        <p class="hero-description">Quick games, strange experiments, and bigger worlds to explore. Pick something ready to play, or follow a project as it takes shape.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#library">Browse the library <span>↘</span></a><a class="quiet-link" href="#in-progress">See what’s being made</a></div>
       </div>
-      <div class="hero-logo">
-        <img src="data:image/webp;base64,UklGRqQSAABXRUJQVlA4IJgSAAAwdACdASqPAeEAPzGSwVeuqqejpxNa2dAmCWJu4WsAzpbeP/nmd31xoV98H0vfEYT/TZuDvMf51Pp4/1PpgdVv0UfrS/3i2fbdx/T05LHZYqxfxZ4pAQXD6QsrmlXFiZ97dvadzLqVEDoiRP1qWpAQXD3c6e9NJ9UccbpaVU6Wbbp6tXbq+8P2kV43o4EFw+kLiuAWbhVsrJvcX7R/Xfun0fVjIVW8Clagjdfxage+CSKhSXhefIy6j29gVKuVnNlP8PmVBTHXnl4CC3DPtj4gO3BPZGG8VkJQR7bkIQQ5Lme/bF+G1PUZp4yEzG+IaXmnx1DYLv6YbTKpn8hPzczag35MGp9epkr2NzNw3HhuGZ7+/85l4nNHdEmqMpLX57DJACM2thDN6T/UI/6uJqyaGhwy3BvSt8r8saUzZKKpLynVbas6rKi8/JIf/uOGZ8Pun21JX/3VFpNq4PPe5o4PS2zdtw2g0aeTN2DNlGtJUV6iA2g7NKE48lo+kF8Fwp6lBKcYzK0YphtPTwno3ZPpxJxz4e/JtPFJXz0jTBteDAXXBktsu9ccMkPcLJB8EQE8/9dMtV3/9wp+pvWaYdN6xXSEfoc+Vmg3X//0yUId/GsPRsnNaNv4IPy3iUPVFh4bcKdBVxcApzvmXNew9Z6j9ThgcBa3/WWnt5M84NMLPqgrEvvXQxAd8lFgMOHpvjD4Fl6IERb/9d3EeyuPA+SAZglZfkwPCxFN768KPcXdVBMm2XEWbEK4+tCw1SMx6VRJCxP/mpuZ1S++eCJCLR7nOQj5enrPEYRa9WOoziNb3PrETKSiOcLIWidLQtuEitD7TPy3rq38zWUHVIhZeaKn+WjRN8RzTHVg1LFLjvVNf1p9xVPEsttoXmgzSTZ8QBW4GF7xVYkR+b5LbJnPjH6Z5PsA9EUTC5cAuW3jNMYF+PlobidGhB3HyDUleo6QtGGwMXp8QpuVFc+AzdVUh6bU10waOti5Lugo5o9Ch6P3J6289xkEhLtJKEceY5v+kCbml85mS79ItZgK9a6aw0AXgVrmWKr84FvfAfOFbJD5Pp4sK08Dj4bhTEnYv/1KN2SJcYypGtRY5DzPBiRX2TkRRGiT2ZcljzzR4bhmeE1sZ9WwGwP6FLTAvKSpb4rT9s+Rx6YB8qYzZaPWn+qWahO4c/xJY3jHyEpgDqMSJSj6pWwTKfELWgGsPF5oy9tQFmLA/lpCje0f0p8Qsz0pBnR10kRGnG3aKS4ewAD+/EFhF5S9UOuNN5JAxqrqgK+mWTZZpiZzLuGMPHdaoBl/SgDP8HvaZeblSFvl1R1WBhgyKXQYUeYYIupuR+zlZDc5AIQdhfHlrc/bVaHem9KrzJxjkNRm4fu9TadVFFwJYAsSFpshRWFMFmsV95YK1gn0DFOHUhNSZ9/oOfWcmUucBaFeHc3hmUP90lksaF9nxzo1gRwVV9H9CFwNG18fYvxcQq5Jqx+X69hj2cQ7l5w4mghPixvPkR/GnuYOlL+nKWaBzQIaktecd4WzUcgdrtZoMQgmpt+xFRS4srAAAFeAPNvyKtrOlW34kjyOpbCgZYlJHDGIPNGC226Mg8yBpylsTv/GPx5CltbYJ1WVcGEuzQXKJ0ng4tDJw535Wd0EWP9962jS+DLK5+6iKZY1eIGGELE63jeEn7BOI6DwGaDsGMDJU9GFqP+3X9MDQ+lBJeNphzUkeVIHXF174hKs0QXG7NMxAYENuPzNvvoUs3AU5fEaZazhHCnxeyEe9nXJKVtS7JqKRnL+gRwAe0J1IotzTakmrBzcwARbvi2vWPsz0ApWo7YtkDvJqt7FOM4S58RH6KsfGCqAVB3czVRs/5iBF4b/d6rFro74T3eAVhS+EErzMhKwOQ5kzoDFAAhKBrluJCndCXpzZNZq55EtJlL4I+vIVhAbSQeerPc7rRl3UERvqfDMZpuiiQcqUaPE1r1E8zXzvokaeIpI/pSJyybEyAKf5CVden2sHCTJgugbI5NRaEYdv8mQT/MIR9dF25HFyc/EUmZBIKPsxMzkgc/C5TmhkZzEkrGVp14WPMoQwsRBbNewn8dAC23sp+rXbUmJw2MZwt6t72jkAAB12Ij/6YIjzfrIhIxt1tAhmcn83c17fwPxFF/M4ZrVvCbu67FT1RrJNcZFarSYxebTyfAhzPgKdyothcdjgqT7pR30bdhXLi3x+qpigCsh2uQindMrL4u6U6nN/iJ8uBU+Nq2EYzaAcHiMdiKDE4X9P0G5QPJL7W/XaDXju0lOebrVVsV3OmP/AHlnOU5mcH7HFUaY/Ixha0YE5DxIM0zSlpwspEqnpmnz4Z2gL5ngB61eDtpXlhtKhZ60cFuYrA1HbT3ZU/B5cdXf4RV/rod9xJO8D7TCcmNNs8co4qZcndgBUQQkLS4yTaqWDuaCbd5yJWqBSEs+SLYfbONG6vEYtPJNl98/kXt2A//Az8lhQT/wn9dtQdgUB47suMYb5qtd0Nl/2oMg1U8hVHKdeiZFMMYtTYjsMTFuMeg1CjKKQm1ig06rNe9HFWHhRi/wwRpq758aMF5pIG3oVIznL4N/UdQ4cZVPz+qzhEjNwbgIIY8SHI3nd3Upa+oDRbvUGKA9agT7rTVJWilROM7y34rhGRRo9IJY3sjGlEZaZghWVIO/v2EmKvZsNCznWl8Odu5mm8rhn/z87eh01tgTbaoKhxykAA4CKL6PthBUvklf29xOPWPecv6JbX9DRtzgrlgQDd1ygWfOz8vSsG/R+NqHN5Zd+1tTvJKwKOCHR/qFV6nSflY3mImReSyF1KCIhm8o/7iTsW8/S1QM6X7Av7ifq5wVgUKvsTr9CM9Gf8uBwTVQqmQwgHv0fQafDLXJhUHcQDIolkIrdt/jnVTwLqTtZHYmqbK7Z1DdV+n2i8HMJ9+AsO1YCvlyE4EkkbKl8Z/VnmCENN1bWYmd3s8r697jwZk1j2Qr4Qhv4DYLXwcyUVwWV2UXagurUY+TwVn2XlGiAuXwuPxYM/vTe+oN8KKaEjvxYnv7aSSi7Sw2KnRLDGmQPR7vvPp8l7aJo/HgMr16oES8XZtjHIZTDI33SQNRfB4fatgiA+WPKiobx2p8ixOaV/1Si3V3V5jVmF+I4qpgShmhnKil2Zr5MZv4qhV0SSR1R7dH/4f/KFcTypzp1UlI0z0aw/yoVKk1hUvHxHAQwKlepmPnWS3NUoEbowBsRZU6dUOS8XRg6xiZWG38gLfrXNYvggI1oEqKxjvEzZRHIrG1N2xipmxOZwh8MARSSaNUtNognld46DPA2pithodR0kdMAFbXXms4HV8rs5GsGHckiDqVVPbkoYGNwtsRYcrs0U+Zp6s3WQQgvl4Q756PkpxVDpBtW4HBT9mlpx1a3QYqrxAI6ssRBGdydHsgwrJx+8cW3wfMf7VqWSGSxm8GdW340DWdn75gaMeF1OEaS/OJWHiGmALIUlVF9swDj2n1lOC1VnQXy36502gBsvLj7/71mhmSAaNN56hCavJCSAue2St2GMh3siddEKgND6IViFPKe9FcL2YUXfjp/DUSn9XYR7zEHSn6cAJhjkW04kf9wdGFxrSkV/Bstzb+Jk4gE+oiCl/xhbh2KLaWKmpMlcbxUBAQA2gCskDa53viFt3D2XykVEU3p/FmsdtsmSGYU+sDKMZnWpxmzK00hFzuM6pomBXtnr47K6WZfm8dLNVvn3iZUfzlGzT9Ro6pZzbj/HcvjPPyIGseHjQ8bGcQJlX+h/JK3HZP0uAq9gcts9FR+Mtgyk9AlF3vqsxuuOib9V8tdfQHZrEcCiiFNlaoHqrZRGYe2+tCwsXUX3Q0bH2uL6sHC1CxrhydWC9/J9j0S7RhXS2lVVAUZRQenVFNJwEutexxzoAA7Wt4xp1qHXGa72A5Kic/7EyKoCy50u338V8lsM5pusgrIO5NgPqq9K8poTSysrITriElyYFB32ADcTyPijyJrkZ5DfJoh85FBH/nJYxyZE//KWUjUzt2xwieE2u0bTTneXRjpvzM0xDprai/zIbwJm8XNvNO7em+pTcbeO8NVS5bXFgA57dYU3fUY1rSHAPFOao2yrFV04YWXQIi4fl+7HUSOeXUql2MIRy8CMoh4kKXzMph1l9HoGV5q6UDitTssnIZGzA4U5SUgnOTCmRE+bdgJXsLoBlJLb4PiLXPoHyD4JJdTxmoDiuYKl5PaB1Jlao8qeRNOTTCwt2O5dasgNzqwNi3M8wo4D94DLyfU0rdT9ZyRwpDZA2bqQ4Ttmo3yOyDrY0bFaGLRcbii1ffvTR1hHD/5OeFkk/6cmeJsIHsqyVYAf5xUP6OeOJ3qPrqy34f4ez3VqTOW7o6eC9D/EXINinr9MPjSegbB6wFCRqwE5QDnmLLYYvAvE1M5wKKJztMELjCOWkxjjSaU7DOuqFKuDbFyJGAHsyWSH9i8/A/4JwBekWGVqa/QTOBhUxjGbGQjVgESI8MxbdAWJCeiNXn0yZa6+Ueze134pOaUdR5ceWG/h4Ui6yvX4up+rI1teTjmUFaiRSQc9xQrWsQ59Hx7iF6VpO3qPwV80Q/FPk3kFhM3hDk0KRS+Rqzo4eY8YGrMfqhNOk/HCOj+bAgDqwhes3gVshEar+xtuPoHI2+9z1wgeCZ6s7hYtxCzZPl+rjmZbV4Lh96YYO5sXugMXTeK50bIUG/pLrF5TFJiWCWREvgizFS9oa3CPeJUcGes7qw8dDmA3NI9xS5SbgUA6va+UJyG+5UytOV6OTB67kSiV7HZ9QavxOmIpmKbAL9ZtPb8zE415ZUUb7Dpjvj2JjnHDII0yQ4NqOl98LaFsv628Z/rVS4+gF5cIhygzxBa5Tsju01wyWm/zdSNE26HWRsmvGfqvAMqxOZoLq7YL+JGGol+tJSoNqPiLqmXK2epTk0qKIU5uu2thx6YNipQ7qZp3tmoiwsn9jegdmVCR3cVvCBDnV2oTtQB1gBTFx8EIrEmXpom3psiq0F4LWOtm1hMhFC4aEFz5nJxzKgs2pOX+jZhKz+wXK2mlQJJoTADMuaBgoF15DSiBehiEKt5LHrXhqcSL+Xu0PG1uOIXhu4V9dFrkKleWXlr8bDjeA+6f1QxRVeg9/7e47fQogWDkShn5Mz6HM9rKJ/thxBCjQY/Grs3RqqZe3K1QKH3Jju/oWxSXfcjA6f1+OcyEHsU0S+Y6XjWXrEL6P0Su/9jWIbklUxSFXmx28u9x/FJafqdhLHKxw72v/CxLQGXwbFvI4GCTDvAXeeE478fK7Q0mtY1dJFenZZsz5D0pqy9kVOidxnKUo4V0wv43lK3gH8nJ2QzzOVQuOnwHJ/8obipMaXZMYZig3IQxC6DjaZlHFZGz9d7RmETv/FWQ74+1gEivhnL6z7EMva8WXuO97PNTrzzH173XAubkhnQoD2z5qM1Y1IAXdkgEsgLAMB1CHFgvjPvjkrqcfFiabM18pYnFJrsCnwhLzjIqNivN2k7AqIXCNYsoU3HT/nZTt0Aac9Y3BPN8Nt4NrnbEW3lNvB2/hnDGR5rpZ4Tu5yGJngj0Jrqra4IDu6NUbvt0hXy7lCNjpM4zc7FF75Lb0ldyxK8zzA38nkEn3df4CVyGKTSCQFzD8z5FlQbtxeQf0Lgi4wEYV96t+HZb9c9fEbFuxdfYqtspha9kIwwmXdh+6Vfe07xwUJUMXSLtHnZnwtqrvNqaU2yC7mlCC3CMorzQ4rVg1QU0FAXHZ9jLyN2SGTHeKDHpAx+PPH2qC7XCbtff0EnhMuRxMFB/V8qJUyNDBwESV5r5Kv7coNGqZC5wDmxnxwpZN9/lWYYxLz4l+EUgBi18IrC78HAAGs0U3O8W7ikM8ep8tsWl6VoTYubzJhD08ZC2OVj+5UzJKhODox70LUP7ZRfEavdb0Zx3D5FOS934NY1i7EBQd9W2SbPVJnEDyq/e27RUwgQP6pj1Fb1cVbLRTatakeJX3ZYQ+856xx5BKlT53k+RkerBFC95on/8IRDwDyOxWu35pZE+HypUyYzqs4UWkN2QqEAGcGBBpstj8ej1FCiwv4LLyqYzPHAS7nZpm48oGt6AQ7ZxYUZ+94QAgvx0c8KpbEsxTQfKbhh6nY7y19Tjo90/HkRzpb0y3WBDIgiEllZgYB7I/6OUQy8m7crE+cto1/PaWnZ0FGMpngjAi/9sYiXSEtNkH1F8/SV1Q+oI76hxYYGFxaxZ9peP49G0Yf4ZQRpYoZeTjIJmOrZCrz57IDnZJ3iJBJEwAAS1OaBwA8CqhqhSW/djp4SZsussDFmsNQD54yBDHzHUAoAcAJBi05SWXoJKtDVAFFcSOUQAASO77UfUJoDwcEAAAAAA==" alt="Glen game launcher emblem with a castle, controller and open book">
-        <span class="logo-caption">THE TALON GAME LAUNCHER</span>
-      </div>
-      <div class="hero-index"><span>GAMES / PROJECTS / WORLDS</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
+      <div class="hero-foot"><span class="rule"></span><span>FOUR PROJECTS · ONE PLACE</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </header>
 
-    <section class="library-section" id="library" aria-labelledby="library-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">THE COLLECTION</p>
-          <h2 id="library-title">Pick your next game</h2>
-          <p class="section-description">A growing collection of browser games, bigger adventures, and tabletop projects. Each one has its own style and its own way to play.</p>
-        </div>
-        <label class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <span class="sr-only">Search games</span>
-          <input id="game-search" type="search" placeholder="Search games and genres" autocomplete="off">
-          <kbd>/</kbd>
-        </label>
+    <section class="library section-pad" id="library">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Choose your next <em>world.</em></h2><p class="section-intro">Every project has a different feel. Find a quick round, get moving, or read about a world still being built.</p></div>
+        <label class="search-box"><span>⌕</span><input id="game-search" type="search" placeholder="Search games or genres" autocomplete="off" aria-label="Search games"><kbd>/</kbd></label>
       </div>
-
-      <div class="library-tools">
-        <div class="filter-row" id="category-filters" aria-label="Filter games"></div>
-        <p class="results-line" id="results-count">Loading games…</p>
-      </div>
-
+      <div class="library-tools reveal"><div class="filters" id="filters" aria-label="Filter games"></div><span id="result-count">4 games</span></div>
       <div class="game-grid" id="game-grid" aria-live="polite"></div>
-      <p class="empty-state hidden" id="empty-state">No games match that search. Try a different title or filter.</p>
+      <p class="empty-state hidden" id="empty-state">No games found. Try another title or category.</p>
     </section>
 
-    <section class="in-progress-section" id="in-progress">
-      <div class="progress-heading">
-        <div>
-          <p class="eyebrow">STILL TAKING SHAPE</p>
-          <h2>More worlds are on the way</h2>
-        </div>
-        <p>Some projects need time before they're ready to play. Here's what is being built now.</p>
-      </div>
-      <div class="progress-list" id="progress-list"></div>
+    <section class="spotlight section-pad reveal" id="in-progress">
+      <div class="spotlight-picture"><span class="image-label">A WORLD IN THE MAKING</span></div>
+      <div class="spotlight-copy"><p class="eyebrow">CURRENTLY TAKING SHAPE</p><h2>A longer road<br>lies <em>ahead.</em></h2><p>False Trails is a first-person fantasy RPG about a world worth exploring, the people who live in it, and the journey toward becoming a DungeonLord. Its world is still being built, one piece at a time.</p><a class="button button-outline" href="games/false-trails/">Follow False Trails <span>↗</span></a></div>
     </section>
 
-    <section class="about-section" id="about">
-      <div class="about-heading">
-        <p class="eyebrow">ABOUT GLEN</p>
-        <h2>Made to bring<br>the games <em>together.</em></h2>
-      </div>
-      <div class="about-copy">
-        <p class="about-lead">Talon makes different kinds of things. Glen gives its games one home.</p>
-        <p>There's no single genre or formula here. One project might be a quick game to share with friends; another might grow into a world with its own map, story, and characters. Glen is the place to find them, see what's ready, and keep track of what's next.</p>
-        <a class="about-link" href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">See what Talon is building <span aria-hidden="true">↗</span></a>
-      </div>
+    <section class="about section-pad reveal" id="about">
+      <div><p class="eyebrow">ABOUT GLEN</p><h2>Made to bring<br>the games <em>together.</em></h2></div>
+      <div class="about-copy"><p class="about-lead">Talon makes different kinds of games. Glen gives them one home.</p><p>Some projects are quick and playful. Others take longer, with whole worlds and systems to build. Glen brings them together, gives each one room to be itself, and makes it easier to see what’s ready to play.</p><a href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">See what Talon is building ↗</a></div>
     </section>
+    <footer class="footer"><a class="footer-brand" href="./"><span class="footer-symbol">G</span> GLEN<span>.</span></a><span>Games by Talon</span><a href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">Talon on GitHub ↗</a></footer>
   </main>
-
-  <footer>
-    <a class="footer-brand" href="#"><span class="brand-mark">G</span><span>GLEN<span>.</span></span></a>
-    <span class="footer-note">A Talon project</span>
-    <a href="https://github.com/CaptainBensword" target="_blank" rel="noreferrer">Talon on GitHub ↗</a>
-  </footer>
+</div>
 </body>
 </html>

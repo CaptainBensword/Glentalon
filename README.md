@@ -1,33 +1,16 @@
 # Glen
 
-Glen is Talon's game library. It brings together playable browser games, tabletop projects, and games still in development.
+Glen is Talon's game library: a home for browser games, tabletop projects, and games still in development.
 
-## Current catalogue
+## Projects
+- JaG — browser mini-game collection featuring Re-Gibber and Time Warp Scan.
+- False Trails — first-person fantasy RPG in development.
+- Rogue Kingdoms — pirate-fantasy territory-control tabletop strategy game.
+- Threadline — 3D city-swinging browser game.
 
-- **Threadline** — 3D city-swinging browser game. Play at https://captainbensword.github.io/MolesGoHome/
-- **JaG** — browser mini-game hub with Re-Gibber and Time Warp Scan. Play at https://captainbensword.github.io/JaG/
-- **Rogue Kingdoms** — pirate-fantasy tabletop strategy game with its rules and learning site at https://captainbensword.github.io/roguekingdoms/
-- **False Trails** — first-person fantasy RPG in development.
+## Site
+The homepage uses the cinematic Glen visual direction: side navigation, an illustrated landscape, game cards, and a project spotlight. Each project has its own page under games/. JaG retains its existing logo. Other projects have distinct emblems and artwork in the shared visual style.
 
-## Updating the catalogue
+Search, filters, responsive layouts, scroll reveals, and subtle hover motion are implemented in HTML, CSS, and JavaScript. The site respects reduced-motion preferences and requires no build step or backend.
 
-The catalogue is in `games.js`. Every entry has a category, description, tags, status, artwork key, and relevant links. Only entries with a verified public destination should receive a playable URL. For a project that is still being built, leave `playUrl` empty and add its repository URL.
-
-Artwork is drawn or sourced per project in `script.js`. Use a project's actual emblem or a deliberate illustration that reflects its real gameplay. Do not use a generic letter tile or a made-up screenshot.
-
-## Design and behaviour
-
-- Glen's identity uses charcoal, warm paper, crimson, and amber.
-- Game-specific artwork uses the project's own visual identity.
-- Search and category filters are generated from the catalogue.
-- Projects in development are listed separately from playable games.
-- The layout adapts to smaller screens and respects reduced-motion preferences.
-- No account, tracking, or backend is required.
-
-## Local development
-
-This is a static site using native JavaScript modules. Serve the folder with any local static web server. No package installation or build step is required.
-
-## Publishing
-
-GitHub Pages deploys the root of the `main` branch through `.github/workflows/pages.yml`.
+GitHub Pages publishes the root of the main branch using .github/workflows/pages.yml.
