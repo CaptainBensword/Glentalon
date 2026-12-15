@@ -155,7 +155,7 @@ function setupDetail() {
   document.querySelector("#detail-tagline").textContent=game.tagline;
   document.querySelector("#detail-description").textContent=game.description;
   const mark=document.querySelector("#detail-mark");
-  if(game.id==="jag"){mark.src="https://raw.githubusercontent.com/CaptainBensword/JaG/main/assets/jag-logo.svg";mark.classList.add("jag-detail-mark");}
+  if(game.id==="jag"){mark.innerHTML='<img src="https://raw.githubusercontent.com/CaptainBensword/JaG/main/assets/jag-logo.svg" alt="JaG logo" class="jag-detail-mark">';}
   else mark.innerHTML=icon[game.id];
   const scene=document.querySelector("#detail-scene");
   scene.className="detail-scene detail-scene-"+game.id;
