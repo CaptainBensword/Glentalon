@@ -27,12 +27,12 @@ const GAMES = [
   },
   {
     id:"threadline", title:"Threadline", category:"Action", status:"available", statusLabel:"PLAYABLE",
-    format:"3D browser game", tagline:"Find the line. Keep your momentum.",
-    short:"A 3D city-swinging game about rhythm, movement, and making one rooftop lead to the next.",
-    description:"Threadline puts movement first. Build speed between rooftops, swing or zip toward anchors, and keep your route flowing through a city built to reward good timing. Five relays are scattered across the skyline.",
-    tags:["3D","Movement","City","Traversal"], actionLabel:"Play Threadline",
+    format:"3D traversal adventure", tagline:"Find the line. Weave the way.",
+    short:"A 3D traversal game with two different routes through a broken world: rooftop momentum or bridges woven between floating islands.",
+    description:"Threadline now has two ways through. City Run Classic is the original rooftop traversal game: build speed, zip toward anchors, and collect the relays. The Loom is a new floating-island adventure where you choose two glowing anchors, weave a bridge between them, and walk the thread to reach the next island.",
+    tags:["3D","Traversal","Movement","Exploration"], actionLabel:"Play Threadline",
     playUrl:"https://captainbensword.github.io/MolesGoHome/", repoUrl:"https://github.com/CaptainBensword/MolesGoHome",
-    features:[["Keep moving","Link jumps and swings together instead of treating each rooftop as a stop."],["Read the skyline","Look ahead for anchors and routes that carry you across the city."],["Find the relays","Five relays give the city a clear objective to chase."]]
+    features:[["City Run Classic","Build momentum across a rooftop city, zip between anchors, and recover five relays."],["The Loom","Connect floating islands by choosing two anchors and weaving a glowing bridge between them."],["Two ways through","One focuses on speed and rooftop movement; the other is about planning a route and making your own path."]]
   }
 ];
 
